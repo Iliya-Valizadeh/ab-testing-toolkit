@@ -1,0 +1,56 @@
+# A/B testing toolkit
+
+Small, tested functions for reading A/B tests correctly, with simulations that show what
+goes wrong when you read them the wrong way.
+
+## In plain words
+
+An A/B test shows two groups of users two versions of something and asks which version
+did better. It is easy to fool yourself. You can stop the test the first time it looks
+good, test twenty metrics and report the one that moved, or run it with too few users to
+see a real change. This project turns each of those mistakes into a short simulation so you
+can see the size of the damage, and gives you the functions to avoid it.
+
+All data here is simulated. Nothing is from a real product.
+
+## Try it
+
+```bash
+pip install numpy scipy pytest
+PYTHONPATH=src python -m pytest -q      # 6 tests, about 15 seconds
+PYTHONPATH=src python -m abtoolkit      # rewrites reports/results.md
+```
+
+## What the simulations show
+
+Seeds are fixed, so rerunning gives the same numbers ([reports/results.md](reports/results.md)).
+
+| Question | Result |
+|---|---|
+| Users needed per arm to detect a 10% relative lift on a 5% conversion rate | 31,231 |
+| Share of simulated tests that detect that lift at that size | 80.3% |
+| False positive rate when you check 14 times and stop at the first p below 0.05, with no real effect | 22.1% |
+| False positive rate when you test once at the end | 4.7% |
+| Confidence interval width with CUPED, against without, at correlation 0.6 | 0.188 against 0.235 |
+| Power on a small effect with CUPED, against without | 43% against 28% |
+| Metrics called significant, out of 20 with no real effect, with no correction | 1.04 |
+| Same, with Holm correction | 0.059 |
+| Same, with Benjamini-Hochberg correction | 0.068 |
+
+In short: checking daily inflates false positives from about 5% to about 22%. CUPED, which
+uses each user's behaviour before the test, narrows the interval by about a fifth. Testing
+many metrics without correcting finds a false winner about once per test.
+
+## What is in it
+
+- `stats.py`: sample size, two proportion p-value, CUPED, difference with interval, Holm and
+  Benjamini-Hochberg.
+- `sim.py`: the four simulations above.
+- `tests/`: a known textbook value for each function, plus checks that peeking inflates errors.
+
+## What's weak
+
+- The data is simulated, so the sizes of the effects depend on the settings I chose.
+- Peeking is shown with a plain p-value rule. Sequential methods that allow safe peeking
+  are not built here.
+- Only conversion rates and means are covered. Ratio metrics and clustered users are not.

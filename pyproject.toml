@@ -1,0 +1,13 @@
+[project]
+name = "ab-testing-toolkit"
+version = "0.1.0"
+description = "Small, tested tools for reading A/B tests correctly, with simulations of common mistakes."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Iliya Valizadeh" }]
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
