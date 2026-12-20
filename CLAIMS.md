@@ -21,5 +21,7 @@ Reproduce with `PYTHONPATH=src python -m abtoolkit`. It rewrites `reports/result
 | Correlation of past and current spend | 0.015 | `reports/email_test.json#corr_history_spend` | `python cases/email_test.py` |
 | Every number in cases/email_test.md | see file | `reports/email_test.json` | `python cases/email_test.py` |
 | Test count | 8 | `tests/` | `PYTHONPATH=src python -m pytest -q` |
+| Men's email visit lift against no email | 7.7 points (7.0 to 8.3) | `reports/email_test.json#effects.mens_visit` | `python cases/email_test.py` |
+| Same lift for customers who only bought women's items | 7.1 points (6.1 to 8.0) | `reports/email_test.json#mens_email_on_womens_only_buyers` | `python cases/email_test.py` |
 
 "About a fifth" in the README is the CUPED width ratio 0.80 in `reports/results.md`.

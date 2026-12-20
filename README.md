@@ -17,13 +17,13 @@ All data here is simulated. Nothing is from a real product.
 
 ```bash
 pip install numpy scipy pytest
-PYTHONPATH=src python -m pytest -q      # 6 tests, about 15 seconds
+PYTHONPATH=src python -m pytest -q      # 8 tests, about 15 seconds
 PYTHONPATH=src python -m abtoolkit      # rewrites reports/results.md
 ```
 
 ## What the simulations show
 
-Seeds are fixed, so rerunning gives the same numbers ([reports/results.md](reports/results.md)).
+Four simulations (power, peeking, CUPED, many metrics) give the nine numbers below. Seeds are fixed, so rerunning gives the same numbers ([reports/results.md](reports/results.md)).
 
 | Question | Result |
 |---|---|
@@ -43,13 +43,13 @@ many metrics without correcting finds a false winner about once per test.
 
 ## A real experiment, read end to end
 
-[cases/email_test.md](cases/email_test.md) applies the toolkit to a public randomized test on 64,000 customers: men's email, women's email or no email. The men's email wins, and it even lifts visits for customers who only bought women's items. CUPED, which helps a lot in the simulations above, cut the spend interval by only 0.02% on this data, because 99.1% of customers spent nothing and past spend barely predicts current spend. The readout says so.
+[cases/email_test.md](cases/email_test.md) applies the toolkit to a public randomized test on 64,000 customers: men's email, women's email or no email. The men's email raises visits by 7.7 points against no email (interval 7.0 to 8.3). For customers who only bought women's items it still raises visits by 7.1 points (6.1 to 8.0). CUPED, which helps a lot in the simulations above, cut the spend interval by only 0.02% on this data, because 99.1% of customers spent nothing and past spend barely predicts current spend. The readout says so.
 
 ## What is in it
 
 - `stats.py`: sample size, two proportion p-value, CUPED, difference with interval, Holm and
   Benjamini-Hochberg.
-- `sim.py`: the four simulations above.
+- `sim.py`: the four simulations behind the table above.
 - `tests/`: a known textbook value for each function, plus checks that peeking inflates errors.
 
 ## What's weak
