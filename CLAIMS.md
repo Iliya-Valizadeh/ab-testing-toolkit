@@ -15,6 +15,11 @@ Reproduce with `PYTHONPATH=src python -m abtoolkit`. It rewrites `reports/result
 | False winners out of 20 metrics, no correction | 1.04 | `reports/results.md` line 8 | `python -m abtoolkit` |
 | Same with Holm | 0.059 | `reports/results.md` line 8 | `python -m abtoolkit` |
 | Same with Benjamini-Hochberg | 0.068 | `reports/results.md` line 8 | `python -m abtoolkit` |
-| Test count | 6 | `tests/test_stats.py` | `PYTHONPATH=src python -m pytest -q` |
+| Customers in the email test | 64,000 | `reports/email_test.json#n` | `python cases/email_test.py` |
+| CUPED spend interval width cut | 0.02% | `reports/email_test.json#cuped_spend` | `python cases/email_test.py` |
+| Share of customers with zero spend | 99.1% | `reports/email_test.json#share_spending_zero` | `python cases/email_test.py` |
+| Correlation of past and current spend | 0.015 | `reports/email_test.json#corr_history_spend` | `python cases/email_test.py` |
+| Every number in cases/email_test.md | see file | `reports/email_test.json` | `python cases/email_test.py` |
+| Test count | 8 | `tests/` | `PYTHONPATH=src python -m pytest -q` |
 
 "About a fifth" in the README is the CUPED width ratio 0.80 in `reports/results.md`.

@@ -41,6 +41,10 @@ In short: checking daily inflates false positives from about 5% to about 22%. CU
 uses each user's behaviour before the test, narrows the interval by about a fifth. Testing
 many metrics without correcting finds a false winner about once per test.
 
+## A real experiment, read end to end
+
+[cases/email_test.md](cases/email_test.md) applies the toolkit to a public randomized test on 64,000 customers: men's email, women's email or no email. The men's email wins, and it even lifts visits for customers who only bought women's items. CUPED, which helps a lot in the simulations above, cut the spend interval by only 0.02% on this data, because 99.1% of customers spent nothing and past spend barely predicts current spend. The readout says so.
+
 ## What is in it
 
 - `stats.py`: sample size, two proportion p-value, CUPED, difference with interval, Holm and
