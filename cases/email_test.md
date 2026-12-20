@@ -4,7 +4,7 @@ A real randomized test on 64,000 past customers ([Hillstrom, 2008](https://blog.
 
 ## Recommendation
 
-Send the men's email. It beats the women's email on visits, orders and spend, and it works even for customers who only bought women's items last year.
+Send the men's email. It did better than the women's email on visits, orders and spend. It also did better for customers who only bought women's items last year.
 
 ## What each email did, against no email
 
