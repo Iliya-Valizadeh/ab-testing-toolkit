@@ -11,7 +11,8 @@ good, test twenty metrics and report the one that moved, or run it with too few 
 see a real change. This project turns each of those mistakes into a short simulation so you
 can see the size of the damage, and gives you the functions to avoid it.
 
-All data here is simulated. Nothing is from a real product.
+The mistakes are shown on simulated data. The toolkit is then used on one real experiment, a
+retailer's email test on 64,000 customers.
 
 ## Try it
 
@@ -54,7 +55,8 @@ many metrics without correcting finds a false winner about once per test.
 
 ## What's weak
 
-- The data is simulated, so the sizes of the effects depend on the settings I chose.
+- Outside the email test, the data is simulated, so the sizes of those effects depend on the
+  settings I chose.
 - Peeking is shown with a plain p-value rule. Sequential methods that allow safe peeking
   are not built here.
 - Only conversion rates and means are covered. Ratio metrics and clustered users are not.
